@@ -27,12 +27,10 @@ import static com.mdwairy.system.constant.SecurityExceptionMessages.INVALID_TOKE
 @Service
 public class JWTService {
     private final Algorithm algorithm;
-    private final JWTRepository jwtRepository;
     private final StudentService studentService;
 
-    public JWTService(@Value("${spring.mail.password}") String secret, JWTRepository jwtRepository, @Lazy StudentService studentService) {
+    public JWTService(@Value("${spring.mail.password}") String secret, @Lazy StudentService studentService) {
         this.algorithm = Algorithm.HMAC256(secret.getBytes());
-        this.jwtRepository = jwtRepository;
         this.studentService = studentService;
     }
 
@@ -87,13 +85,6 @@ public class JWTService {
         return new UsernamePasswordAuthenticationToken(userPrincipal, null, authorities);
     }
 
-    public void addTokenToBlacklist(String accessToken) {
-        jwtRepository.save(accessToken);
-    }
-
-    public boolean isTokenInBlacklist(String token) {
-        return jwtRepository.isExists(token);
-    }
 
     private DecodedJWT verifyToken(String token) {
         JWTVerifier verifier = this.getJWTVerifier();

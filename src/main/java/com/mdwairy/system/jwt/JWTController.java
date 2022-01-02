@@ -32,4 +32,5 @@ public class JWTController {
         String accessToken = jwtService.getAccessToken(userPrincipal);
         return jwtService.buildJWTResponse(username, accessToken, refreshToken);
     }
+
 }

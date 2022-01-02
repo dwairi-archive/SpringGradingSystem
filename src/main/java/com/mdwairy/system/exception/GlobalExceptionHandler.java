@@ -1,6 +1,5 @@
 package com.mdwairy.system.exception;
 
-import com.auth0.jwt.exceptions.JWTDecodeException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -29,14 +28,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = {JWTException.class})
     public ResponseEntity<Object> jwtException(JWTException e) {
-        errorResponse.setStatus(BAD_REQUEST.value());
-        errorResponse.setMessage(e.getMessage());
-        errorResponse.setTimestamp(currentTimeMillis());
-        return new ResponseEntity<>(errorResponse, BAD_REQUEST);
-    }
-
-    @ExceptionHandler(value = {InvalidJsonKeyException.class, InvalidJsonValueException.class})
-    public ResponseEntity<Object> invalidJsonKeyExceptionHandler(RuntimeException e) {
         errorResponse.setStatus(BAD_REQUEST.value());
         errorResponse.setMessage(e.getMessage());
         errorResponse.setTimestamp(currentTimeMillis());

@@ -33,8 +33,6 @@ public class AppAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response)
             throws AuthenticationException {
 
-        log.info("ATTEMPT AUTHENTICATION");
-
         LoginRequestDTO loginRequest = new ObjectMapper().readValue(request.getInputStream(), LoginRequestDTO.class);
         String number = loginRequest.getNumber();
         final String password = loginRequest.getPassword();
@@ -47,14 +45,12 @@ public class AppAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     @Override
     protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response, FilterChain chain,
                                             Authentication authResult) throws IOException, ServletException {
-        log.info("SUCCESSFUL AUTHENTICATION");
         authenticationSuccessHandler.onAuthenticationSuccess(request, response, authResult);
     }
 
     @Override
     protected void unsuccessfulAuthentication(HttpServletRequest request, HttpServletResponse response,
                                               AuthenticationException failed) throws IOException, ServletException {
-        log.info("UNSUCCESSFUL AUTHENTICATION");
         authenticationFailureHandler.onAuthenticationFailure(request, response, failed);
     }
 }

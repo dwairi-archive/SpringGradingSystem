@@ -22,8 +22,6 @@ public class AppAuthenticationFailureHandler implements AuthenticationFailureHan
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
                                         AuthenticationException e) throws IOException {
 
-        log.error("AUTHENTICATION FAILURE HANDLER");
-        log.error(e.getMessage());
         AppErrorResponse errorResponse = new AppErrorResponse();
         errorResponse.setMessage(AUTHENTICATION_FAILED);
         errorResponse.setTimestamp(currentTimeMillis());
